@@ -28,8 +28,8 @@ namespace MonitoreoFacturas
         static string urlAutenticaAction = "http://DescargaMasivaTerceros.gob.mx/IAutenticacion/Autentica";
 
         static string urlSolicitud = "https://cfdidescargamasivasolicitud.clouda.sat.gob.mx/SolicitaDescargaService.svc";
-        //static string urlSolicitudAction = "http://DescargaMasivaTerceros.sat.gob.mx/ISolicitaDescargaService/SolicitaDescarga";
-        static string urlSolicitudAction = "http://DescargaMasivaTerceros.sat.gob.mx/ISolicitaDescargaService/SolicitaDescargaPeticion";
+        static string urlSolicitudAction = "http://DescargaMasivaTerceros.sat.gob.mx/ISolicitaDescargaService/SolicitaDescargaEmitidos";
+        //static string urlSolicitudAction = "http://DescargaMasivaTerceros.sat.gob.mx/ISolicitaDescargaService/SolicitaDescargaPeticion";
 
         static string urlVerificarSolicitud = "https://cfdidescargamasivasolicitud.clouda.sat.gob.mx/VerificaSolicitudDescargaService.svc";
         static string urlVerificarSolicitudAction = "http://DescargaMasivaTerceros.sat.gob.mx/IVerificaSolicitudDescargaService/VerificaSolicitudDescarga";
@@ -76,8 +76,8 @@ namespace MonitoreoFacturas
                 foreach (var item in Constants.RFC_EMISOR)
                 {
                     rfcEmisor = item;
-                    //string idSolicitud = GenerarSolicitud(certifcate, autorization);
-                    string idSolicitud = "5cf9a5da-3b0a-4f80-b6a2-8b90fcac753b";
+                    string idSolicitud = GenerarSolicitud(certifcate, autorization);
+                    //string idSolicitud = "5cf9a5da-3b0a-4f80-b6a2-8b90fcac753b";
                     Console.WriteLine("IdSolicitud: " + idSolicitud);
                     Log.WriteLog("Solicitud: " + " " + idSolicitud +  " en fechas:  " + FechaInicial+ "     ----    "+ FechaFinal + " RFCEMISOR: "+ rfcEmisor + "  ---  RFCRECEPTOR: "+ Constants.RFC_RECEPTOR);
                     //Validar Solicitud

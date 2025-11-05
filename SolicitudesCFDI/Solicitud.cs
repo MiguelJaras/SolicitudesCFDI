@@ -16,10 +16,10 @@ namespace MonitoreoFacturas
         {
             //
             FixFecha(fechaInicial, fechaFinal, out fechaInicial, out fechaFinal);
-            string canonicalTimestamp = "<SolicitaDescargaPeticion xmlns=\"http://DescargaMasivaTerceros.sat.gob.mx\">"
+            string canonicalTimestamp = "<SolicitaDescarga xmlns=\"http://DescargaMasivaTerceros.sat.gob.mx\">"
                 + "<solicitud RfcEmisor=\"" + rfcEmisor + "\" RfcReceptor=\"" + rfcReceptor + "\" RfcSolicitante=\"" + rfcSolicitante + "\" FechaInicial=\"" + fechaInicial + "\" FechaFinal=\"" + fechaFinal + "\" TipoComprobante=\"I\"" + "\" TipoSolicitud=\"CFDI\" >"
                 + "</solicitud>"
-                + "</SolicitaDescargaPeticion>";
+                + "</SolicitaDescarga>";
 
             string digest = CreateDigest(canonicalTimestamp);
 
@@ -38,7 +38,7 @@ namespace MonitoreoFacturas
             string soap_request = @"<s:Envelope xmlns:s=""http://schemas.xmlsoap.org/soap/envelope/""  xmlns:xd=""http://www.w3.org/2000/09/xmldsig#"">" +
                         @"<s:Header/>" +
                         @"<s:Body>" +
-                            @"<SolicitaDescargaPeticion xmlns=""http://DescargaMasivaTerceros.sat.gob.mx"">" +
+                            @"<SolicitaDescargaEmitidos xmlns=""http://DescargaMasivaTerceros.sat.gob.mx"">" +
                                 @"<solicitud  RfcEmisor=""" + rfcEmisor +
                                 @""" RfcSolicitante=""" + rfcSolicitante +
                                 //@""" RfcReceptor=""" + rfcReceptor +
@@ -80,7 +80,7 @@ namespace MonitoreoFacturas
                                                     @"</KeyInfo>" +
                                                     @"</Signature>" +
                                                     @"</solicitud>" +
-                                                @"</SolicitaDescargaPeticion>" +
+                                                @"</SolicitaDescargaEmitidos>" +
                                             @"</s:Body>" +
                                             @"</s:Envelope>";
             xml = soap_request;
@@ -94,7 +94,7 @@ namespace MonitoreoFacturas
         }
         public override string GetResult(XmlDocument xmlDoc)
         {
-            var s = xmlDoc.GetElementsByTagName("SolicitaDescargaResult")[0].Attributes["IdSolicitud"].Value;
+            var s = xmlDoc.GetElementsByTagName("SolicitaDescargaEmitidosResult")[0].Attributes["IdSolicitud"].Value;
             return s;
         }
     }
