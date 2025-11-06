@@ -29,7 +29,7 @@ namespace MonitoreoFacturas
 
         static string urlSolicitud = "https://cfdidescargamasivasolicitud.clouda.sat.gob.mx/SolicitaDescargaService.svc";
         static string urlSolicitudAction = "http://DescargaMasivaTerceros.sat.gob.mx/ISolicitaDescargaService/SolicitaDescargaEmitidos";
-        //static string urlSolicitudAction = "http://DescargaMasivaTerceros.sat.gob.mx/ISolicitaDescargaService/SolicitaDescargaPeticion";
+        //static string urlSolicitudAction = "http://DescargaMasivaTerceros.sat.gob.mx/ISolicitaDescargaService/SolicitaDescarga";
 
         static string urlVerificarSolicitud = "https://cfdidescargamasivasolicitud.clouda.sat.gob.mx/VerificaSolicitudDescargaService.svc";
         static string urlVerificarSolicitudAction = "http://DescargaMasivaTerceros.sat.gob.mx/IVerificaSolicitudDescargaService/VerificaSolicitudDescarga";
@@ -42,7 +42,7 @@ namespace MonitoreoFacturas
         //static string FechaInicial = "2022-03-02";
         //static string FechaFinal = "2022-04-30";
         static string FechaInicial = "2024-01-01";
-        static string FechaFinal = "2024-12-31";
+        static string FechaFinal = "2024-01-15";
         static string rfcEmisor;
         static string autorization;
         static int intEmpresa = 5;

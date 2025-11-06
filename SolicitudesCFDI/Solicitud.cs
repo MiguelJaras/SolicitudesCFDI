@@ -41,7 +41,7 @@ namespace MonitoreoFacturas
                             @"<SolicitaDescargaEmitidos xmlns=""http://DescargaMasivaTerceros.sat.gob.mx"">" +
                                 @"<solicitud  RfcEmisor=""" + rfcEmisor +
                                 @""" RfcSolicitante=""" + rfcSolicitante +
-                                //@""" RfcReceptor=""" + rfcReceptor +
+                                @""" RfcReceptor=""" + rfcReceptor +
                                 @""" FechaInicial=""" + fechaInicial +
                                 @""" FechaFinal =""" + fechaFinal +
                                                                          //@""" TipoSolicitud=""" + tipoSolicitud +
@@ -51,9 +51,9 @@ namespace MonitoreoFacturas
                                //@""" TipoComprobante=""I" +
                                 //@""" RfcACuentaTerceros="""  +
                                 @""">" +
-                                                    @"<RfcReceptores>" +
-                                                         @"<RfcReceptor>" + rfcReceptor + @"</RfcReceptor>" +
-                                                    @"</RfcReceptores>" +
+                                                    //@"<RfcReceptores>" +
+                                                    //     @"<RfcReceptor>" + rfcReceptor + @"</RfcReceptor>" +
+                                                    //@"</RfcReceptores>" +
                                                     @"<Signature xmlns=""http://www.w3.org/2000/09/xmldsig#"">" +
                                                     @"<SignedInfo>" +
                                                     @"<CanonicalizationMethod Algorithm=""http://www.w3.org/2001/10/xml-exc-c14n#""/>" +
