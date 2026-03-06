@@ -22,30 +22,23 @@ namespace MonitoreoFacturas
 {
     class Program
     {
-        static string password = "";
+        static string password = "005marfil";
 
         static string urlAutentica = "https://cfdidescargamasivasolicitud.clouda.sat.gob.mx/Autenticacion/Autenticacion.svc";
         static string urlAutenticaAction = "http://DescargaMasivaTerceros.gob.mx/IAutenticacion/Autentica";
 
         static string urlSolicitud = "https://cfdidescargamasivasolicitud.clouda.sat.gob.mx/SolicitaDescargaService.svc";
-        static string urlSolicitudAction = "http://DescargaMasivaTerceros.sat.gob.mx/ISolicitaDescargaService/SolicitaDescargaEmitidos";
-        //static string urlSolicitudAction = "http://DescargaMasivaTerceros.sat.gob.mx/ISolicitaDescargaService/SolicitaDescarga";
+        static string urlSolicitudAction = "http://DescargaMasivaTerceros.sat.gob.mx/ISolicitaDescargaService/SolicitaDescargaRecibidos";
+        //static string urlSolicitudAction = "http://DescargaMasivaTerceros.sat.gob.mx/ISolicitaDescargaService/SolicitaDescargaEmitidos";
 
         static string urlVerificarSolicitud = "https://cfdidescargamasivasolicitud.clouda.sat.gob.mx/VerificaSolicitudDescargaService.svc";
         static string urlVerificarSolicitudAction = "http://DescargaMasivaTerceros.sat.gob.mx/IVerificaSolicitudDescargaService/VerificaSolicitudDescarga";
 
-        static string urlDescargarSolicitud = "https://cfdidescargamasiva.clouda.sat.gob.mx/DescargaMasivaService.svc";
-        static string urlDescargarSolicitudAction = "http://DescargaMasivaTerceros.sat.gob.mx/IDescargaMasivaTercerosService/Descargar";
-
-        //static string FechaInicial = "2022-03-02 00:01";
-        //static string FechaFinal = "2022-04-30  00:02";
-        //static string FechaInicial = "2022-03-02";
-        //static string FechaFinal = "2022-04-30";
-        static string FechaInicial = "2024-01-01";
-        static string FechaFinal = "2024-01-15";
+        static string FechaInicial = "2025-01-01";
+        static string FechaFinal = "2025-06-30";
         static string rfcEmisor;
         static string autorization;
-        static int intEmpresa = 5;
+        static int intEmpresa = 1;
         static List<string> paquetesLista;
         static List<string> paquetesListaError;
 
@@ -77,6 +70,7 @@ namespace MonitoreoFacturas
                 {
                     rfcEmisor = item;
                     string idSolicitud = GenerarSolicitud(certifcate, autorization);
+                    
                     //string idSolicitud = "5cf9a5da-3b0a-4f80-b6a2-8b90fcac753b";
                     Console.WriteLine("IdSolicitud: " + idSolicitud);
                     Log.WriteLog("Solicitud: " + " " + idSolicitud +  " en fechas:  " + FechaInicial+ "     ----    "+ FechaFinal + " RFCEMISOR: "+ rfcEmisor + "  ---  RFCRECEPTOR: "+ Constants.RFC_RECEPTOR);
@@ -123,8 +117,16 @@ namespace MonitoreoFacturas
         private static string GenerarSolicitud(X509Certificate2 certifcate, string autorization)
         {
             Solicitud solicitud = new Solicitud(urlSolicitud, urlSolicitudAction);
-            string tipoCFDI = "Recibidas"; //ojo, especifico que quiero facturas que he recibido 
-            string xmlSolicitud = solicitud.Generate(certifcate, rfcEmisor, Constants.RFC_RECEPTOR, Constants.RFC_SOLICITANTE, FechaInicial, FechaFinal, tipoCFDI);
+            if (urlSolicitudAction.Contains("Recibidos"))
+            {
+                string tipoCFDI = "Recibidas";
+                string xmlSolicitud = solicitud.Generate(certifcate, rfcEmisor, Constants.RFC_RECEPTOR, Constants.RFC_SOLICITANTE, FechaInicial, FechaFinal, tipoCFDI);
+            }
+            else
+            {
+                string tipoCFDI = "Emitidas";
+                string xmlSolicitud = solicitud.GenerateEmitidas(certifcate, rfcEmisor, Constants.RFC_RECEPTOR, Constants.RFC_SOLICITANTE, FechaInicial, FechaFinal, tipoCFDI);
+            }
             return solicitud.Send(autorization);
         }
 
