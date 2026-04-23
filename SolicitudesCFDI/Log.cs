@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using System.IO;
 using System.Reflection;
 
-namespace MonitoreoFacturas
+namespace SolicitudesCFDI
 {
     public static class Log
     {
@@ -14,9 +14,13 @@ namespace MonitoreoFacturas
         {
             try
             {
-                log = DateTime.Now.ToString("hh:mm:ss = ") + log;
+                string logDirectory = Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "logs" );
+                if (!Directory.Exists(logDirectory))
+                    Directory.CreateDirectory(logDirectory);
 
-                string fileWriteLog = Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "logs/Log_" + DateTime.Now.ToString("yyyy_MM_dd") + ".txt");
+                string fileWriteLog = Path.Combine(logDirectory,"Log_" + DateTime.Now.ToString("yyyy_MM_dd") + ".txt");
+
+                log = DateTime.Now.ToString("HH:mm:ss") + " = " + log;
 
                 using (StreamWriter sw = File.AppendText(fileWriteLog))
                 {
@@ -25,7 +29,7 @@ namespace MonitoreoFacturas
             }
             catch (Exception ex)
             {
-                Log.WriteLog(ex.Message);
+               // Log.WriteLog(ex.Message);
             }
         }
     }

@@ -48,7 +48,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Base.cs" />
+    <Compile Include="DACParametros.cs" />
+    <Compile Include="DACServidor.cs" />
     <Compile Include="DACSolicitud.cs" />
+    <Compile Include="Entity_Email.cs" />
+    <Compile Include="Entity_Parametros.cs" />
+    <Compile Include="Entity_Servidor.cs" />
     <Compile Include="Entity_Solicitud.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

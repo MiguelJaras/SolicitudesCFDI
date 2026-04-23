@@ -2,7 +2,7 @@
 using System.Security.Cryptography.X509Certificates;
 using System.Xml;
 
-namespace MonitoreoFacturas
+namespace SolicitudesCFDI
 {
     internal class DescargarSolicitud : SoapRequestBase
     {

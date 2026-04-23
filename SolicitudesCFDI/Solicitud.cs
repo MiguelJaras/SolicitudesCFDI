@@ -2,7 +2,7 @@
 using System.Security.Cryptography.X509Certificates;
 using System.Xml;
 
-namespace MonitoreoFacturas
+namespace SolicitudesCFDI
 {
     internal class Solicitud : SoapRequestBase
     {
@@ -170,6 +170,89 @@ namespace MonitoreoFacturas
         {
             var s = xmlDoc.GetElementsByTagName("SolicitaDescargaRecibidosResult")[0].Attributes["IdSolicitud"].Value;
             return s;
+        }
+
+        public ResultadoSolicitud GetResultObj(XmlDocument xmlDoc)
+        {
+            ResultadoSolicitud result = new ResultadoSolicitud();
+
+            try
+            {
+                // 🔴 1. Detectar SOAP Fault
+                var fault = xmlDoc.GetElementsByTagName("faultstring");
+                if (fault.Count > 0)
+                {
+                    result.EsError = true;
+                    result.Mensaje = fault[0].InnerText;
+                    return result;
+                }
+
+                // 🔴 2. Obtener nodo correcto
+                XmlNode node = xmlDoc.GetElementsByTagName("SolicitaDescargaRecibidosResult")[0];
+
+                if (node == null)
+                {
+                    result.EsError = true;
+                    result.Mensaje = "No se encontró nodo de respuesta";
+                    return result;
+                }
+
+                // 🔴 3. Leer atributos seguros
+                result.IdSolicitud = node.Attributes["IdSolicitud"] != null
+                    ? node.Attributes["IdSolicitud"].Value
+                    : "";
+
+                result.CodEstatus = node.Attributes["CodEstatus"] != null
+                    ? node.Attributes["CodEstatus"].Value
+                    : "";
+
+                result.Mensaje = node.Attributes["Mensaje"] != null
+                    ? node.Attributes["Mensaje"].Value
+                    : "";
+
+                // 🔴 4. Lógica de éxito/error
+                if (result.CodEstatus == "5000")
+                {
+                    result.EsError = false;
+                }
+                else if (result.CodEstatus == "5002")
+                {
+                    // No hay CFDIs → no es error técnico
+                    result.EsError = false;
+                }
+                else
+                {
+                    result.EsError = true;
+                }
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                return new ResultadoSolicitud
+                {
+                    EsError = true,
+                    Mensaje = "Error parseando XML: " + ex.Message
+                };
+            }
+        }
+
+        public ResultadoSolicitud SendObj(string authorization)
+        {
+           string raw = SendRaw(authorization); 
+
+           XmlDocument xmlDoc = new XmlDocument();
+            xmlDoc.LoadXml(raw);
+
+            return GetResultObj(xmlDoc);
+        }
+
+        public class ResultadoSolicitud
+        {
+            public bool EsError { get; set; }
+            public string IdSolicitud { get; set; }
+            public string CodEstatus { get; set; }
+            public string Mensaje { get; set; }
         }
     }
 }

@@ -21,6 +21,7 @@ namespace DataAccess
         private DateTime _datFechaIncial;
         private DateTime _datFechaFinal;
         private string _strIdPaquete;
+        private string _strError;
         #endregion
 
         #region propiedades públicas
@@ -35,8 +36,9 @@ namespace DataAccess
         public DateTime DatFechaIncial { get => _datFechaIncial; set => _datFechaIncial = value; }
         public DateTime DatFechaFinal { get => _datFechaFinal; set => _datFechaFinal = value; }
         public string StrIdPaquete { get => _strIdPaquete; set => _strIdPaquete = value; }
+        public string StrError { get => _strError; set => _strError = value; }
 
-        # endregion
+        #endregion
 
         public Entity_Solicitud()
         {
@@ -50,6 +52,7 @@ namespace DataAccess
             _datFechaIncial = DateTime.Now;
             _datFechaFinal = DateTime.Now ;
             _strIdPaquete = "";
+            _strError = "";
         }
     }
 }

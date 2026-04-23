@@ -4,7 +4,7 @@ using System.Web.UI.WebControls;
 using System.Xml;
 using static System.Net.WebRequestMethods;
 
-namespace MonitoreoFacturas
+namespace SolicitudesCFDI
 {
     internal class Autenticacion : SoapRequestBase
     {

@@ -7,7 +7,7 @@ using System.Text;
 using System.Web.UI.WebControls;
 using System.Xml;
 
-namespace MonitoreoFacturas
+namespace SolicitudesCFDI
 {
     internal abstract class SoapRequestBase
     {
@@ -75,6 +75,31 @@ namespace MonitoreoFacturas
             {
                throw new Exception(e.Message);
             }
+        }
+
+        public string SendRaw(string authorization = null)
+        {
+            if (xml == null)
+                throw new Exception("XML no definido");
+
+            HttpWebRequest request = webRequest;
+
+            if (!string.IsNullOrEmpty(authorization))
+                request.Headers.Add(HttpRequestHeader.Authorization, authorization);
+
+            using (Stream stream = request.GetRequestStream())
+            using (StreamWriter stmw = new StreamWriter(stream))
+            {
+                stmw.Write(xml);
+            }
+
+            WebResponse response = request.GetResponse();
+            StreamReader sr = new StreamReader(response.GetResponseStream());
+
+            string result = sr.ReadToEnd();
+            sr.Close();
+
+            return result; // 🔥 AQUÍ SÍ REGRESAS XML REAL
         }
 
         public abstract string GetResult(XmlDocument xmlDoc);

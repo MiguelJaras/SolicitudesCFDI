@@ -2,7 +2,7 @@
 using System.Security.Cryptography.X509Certificates;
 using System.Xml;
 
-namespace MonitoreoFacturas
+namespace SolicitudesCFDI
 {
     internal class VerificaSolicitud : SoapRequestBase
     {
@@ -78,9 +78,24 @@ namespace MonitoreoFacturas
         {
             string s = "";
 
-            int estado = Convert.ToInt16(xmlDoc.GetElementsByTagName("VerificaSolicitudDescargaResult")[0].Attributes["EstadoSolicitud"].Value);
-            int CodEstatus = Convert.ToInt16(xmlDoc.GetElementsByTagName("VerificaSolicitudDescargaResult")[0].Attributes["CodEstatus"].Value);
-            int CodigoEstadoSolicitud = Convert.ToInt16(xmlDoc.GetElementsByTagName("VerificaSolicitudDescargaResult")[0].Attributes["CodigoEstadoSolicitud"].Value);
+
+            XmlNode node = xmlDoc.GetElementsByTagName("VerificaSolicitudDescargaResult")[0];
+
+            int estado = node.Attributes["EstadoSolicitud"] != null
+                ? Convert.ToInt32(node.Attributes["EstadoSolicitud"].Value)
+                : 0;
+
+            int CodEstatus = node.Attributes["CodEstatus"] != null
+                ? Convert.ToInt32(node.Attributes["CodEstatus"].Value)
+                : 0;
+
+            int CodigoEstadoSolicitud = node.Attributes["CodigoEstadoSolicitud"] != null
+                ? Convert.ToInt32(node.Attributes["CodigoEstadoSolicitud"].Value)
+                : 0;
+
+            string mensajeEstadoSolicitud = node.Attributes["Mensaje"] != null
+                ? node.Attributes["Mensaje"].Value
+                : "";
 
             if (estado == 3)
             {
@@ -92,7 +107,9 @@ namespace MonitoreoFacturas
                 Log.WriteLog(String.Format("Se obtuvo el código:{0} con el idPaquete:{1}",estado,s));
                 Log.WriteLog(String.Format("Se obtuvo el CodStatus:{0} con el idPaquete:{1}", CodEstatus, s));
                 Log.WriteLog(String.Format("Se obtuvo el CodigoEstadoSolicitud:{0} con el idPaquete:{1}", CodigoEstadoSolicitud, s));
-                if (estado == 4 || estado == 5 || estado == 6)
+                Log.WriteLog(String.Format("Se obtuvo el MensajeEstadoSolicitud:{0} con el idPaquete:{1}", mensajeEstadoSolicitud, s));
+
+                if (estado == 4 || estado == 5 || estado == 6 || estado == 0 )
                 {
                     s = "error";
                     Log.WriteLog("Codigo de error:" + " " + estado.ToString());
@@ -102,5 +119,62 @@ namespace MonitoreoFacturas
             }
             return s;
         }
+
+        public ResultadoVerificacion GetResultObj(XmlDocument xmlDoc)
+        {
+            ResultadoVerificacion result = new ResultadoVerificacion();
+
+            XmlNode node = xmlDoc.GetElementsByTagName("VerificaSolicitudDescargaResult")[0];
+
+            result.Estado = node.Attributes["EstadoSolicitud"] != null
+                ? Convert.ToInt32(node.Attributes["EstadoSolicitud"].Value)
+                : 0;
+
+            result.CodEstatus = node.Attributes["CodEstatus"] != null
+                ? Convert.ToInt32(node.Attributes["CodEstatus"].Value)
+                : 0;
+
+            result.CodigoEstadoSolicitud = node.Attributes["CodigoEstadoSolicitud"] != null
+                ? Convert.ToInt32(node.Attributes["CodigoEstadoSolicitud"].Value)
+                : 0;
+
+            result.Mensaje = node.Attributes["Mensaje"] != null
+                ? node.Attributes["Mensaje"].Value
+                : "";
+
+            if (result.Estado == 3 || result.Estado == 5)
+            {
+                result.IdPaquete = node.Attributes["IdsPaquetes"] != null ? node.Attributes["IdsPaquetes"].Value : "";
+                result.EsError = false;
+            }
+            else
+            {
+                result.EsError = (result.Estado == 4 || result.Estado == 6 || result.Estado == 0);
+                // ⚠️ Estado 5 NO es error (sigue procesando)
+            }
+
+            return result;
+        }
+
+        public ResultadoVerificacion SendObj(string authorization)
+        {
+            string raw = base.SendRaw(authorization);
+
+            XmlDocument xmlDoc = new XmlDocument();
+            xmlDoc.LoadXml(raw);
+
+            return GetResultObj(xmlDoc);
+        }
+
+       
+    }
+    public class ResultadoVerificacion
+    {
+        public bool EsError { get; set; }
+        public string IdPaquete { get; set; }
+        public int Estado { get; set; }
+        public int CodEstatus { get; set; }
+        public int CodigoEstadoSolicitud { get; set; }
+        public string Mensaje { get; set; }
     }
 }
